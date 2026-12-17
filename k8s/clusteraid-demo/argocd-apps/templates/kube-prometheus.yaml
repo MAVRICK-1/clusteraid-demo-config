@@ -20,6 +20,17 @@ spec:
     targetRevision: HEAD
     directory:
       recurse: true
+  ignoreDifferences:
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kube-state-metrics
+      jqPathExpressions:
+        - "."
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: kube-state-metrics
+      jqPathExpressions:
+        - "."
   syncPolicy:
     syncOptions:
       - ApplyOutOfSyncOnly=true
