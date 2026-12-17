@@ -1,1 +1,29 @@
 ---
+argo-cd:
+  configs:
+    cm:
+      resource.customizations.health.operator.victoriametrics.com_VMServiceScrape: |
+        hs = {}
+        hs.status = "Healthy"
+        hs.message = "VMServiceScrape has no health conditions to check"
+        return hs
+      resource.customizations.health.operator.victoriametrics.com_VMRule: |
+        hs = {}
+        hs.status = "Healthy"
+        hs.message = "VMRule has no health conditions to check"
+        return hs
+      resource.customizations.health.operator.victoriametrics.com_VMNodeScrape: |
+        hs = {}
+        hs.status = "Healthy"
+        hs.message = "VMNodeScrape has no health conditions to check"
+        return hs
+      resource.customizations.health.operator.victoriametrics.com_VMPodScrape: |
+        hs = {}
+        hs.status = "Healthy"
+        hs.message = "VMPodScrape has no health conditions to check"
+        return hs
+      resource.customizations.health.operators.coreos.com_Subscription: |
+        hs = {}
+        hs.status = "Healthy"
+        hs.message = "Subscription has no health conditions to check"
+        return hs
