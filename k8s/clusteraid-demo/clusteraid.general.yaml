@@ -1,0 +1,35 @@
+git:
+  sshUsername: git
+  useSSHAgent: false
+  privateKeyFilePath: /home/rishi/.ssh/kubeaid-clusteraid-demo-push
+
+forkURLs:
+  kubeaid:
+    url: https://github.com/Obmondo/KubeAid.git
+    version: 41.1.0
+  kubeaidConfig:
+    url: git@github.com:MAVRICK-1/clusteraid-demo-config.git
+    directory:
+
+cluster:
+  type: workload
+  name: clusteraid-demo
+  k8sVersion: v1.37.3
+  enableAuditLogging: false
+  apiServer:
+    extraArgs: {}
+    extraVolumes: []
+    files: []
+  security:
+    vulnerabilityScanning: false
+    runtimeDetection: false
+  argoCD:
+    deployKeys:
+      kubeaidConfig:
+        privateKeyFilePath: /home/rishi/.ssh/kubeaid-clusteraid-demo-argocd
+
+kubePrometheus:
+  version: v0.19.0
+
+cloud:
+  local: {}
