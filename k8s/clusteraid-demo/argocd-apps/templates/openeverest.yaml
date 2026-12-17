@@ -20,6 +20,12 @@ spec:
     - repoURL: git@github.com:MAVRICK-1/clusteraid-demo-config.git
       targetRevision: HEAD
       ref: values
+  ignoreDifferences:
+    - group: operators.coreos.com
+      kind: Subscription
+      name: percona-postgresql-operator
+      jsonPointers:
+        - /spec/installPlanApproval
   syncPolicy:
     syncOptions:
       - CreateNamespace=true
