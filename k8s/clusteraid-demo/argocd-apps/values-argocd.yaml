@@ -27,3 +27,10 @@ argo-cd:
         hs.status = "Healthy"
         hs.message = "Subscription has no health conditions to check"
         return hs
+      resource.exclusions: |
+        - apiGroups:
+            - everest.percona.com
+          kinds:
+            - PodSchedulingPolicy
+          clusters:
+            - "*"
