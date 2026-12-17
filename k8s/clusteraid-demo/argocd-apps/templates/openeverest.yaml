@@ -31,5 +31,4 @@ spec:
       - CreateNamespace=true
       - ApplyOutOfSyncOnly=true
       - ServerSideApply=true
-    syncStrategy:
-      apply: {}
+      - SkipHooks=true
