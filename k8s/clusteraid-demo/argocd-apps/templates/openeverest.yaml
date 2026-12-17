@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  labels:
+    kubeaid.io/managed-by: kubeaid
+  name: openeverest
+  namespace: argocd
+spec:
+  destination:
+    namespace: everest-system
+    server: https://kubernetes.default.svc
+  project: kubeaid
+  sources:
+    - repoURL: https://openeverest.github.io/helm-charts/
+      chart: openeverest
+      targetRevision: "*"
+      helm:
+        valueFiles:
+          - $values/k8s/clusteraid-demo/argocd-apps/values-openeverest.yaml
+    - repoURL: git@github.com:MAVRICK-1/clusteraid-demo-config.git
+      targetRevision: HEAD
+      ref: values
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true

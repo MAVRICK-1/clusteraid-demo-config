@@ -1,0 +1,4 @@
+dbNamespace:
+  postgresql: true
+  pxc: false
+  psmdb: false
