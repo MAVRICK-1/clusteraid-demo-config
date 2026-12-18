@@ -1,4 +1,5 @@
-dbNamespace:
-  postgresql: true
-  pxc: false
-  psmdb: false
+everest:
+  dbNamespace:
+    postgresql: true
+    pxc: false
+    psmdb: false

@@ -11,9 +11,9 @@ spec:
     server: https://kubernetes.default.svc
   project: kubeaid
   sources:
-    - repoURL: https://openeverest.github.io/helm-charts/
-      chart: openeverest
-      targetRevision: "*"
+    - repoURL: https://github.com/Obmondo/KubeAid.git
+      path: argocd-helm-charts/everest
+      targetRevision: 41.1.0
       helm:
         valueFiles:
           - $values/k8s/clusteraid-demo/argocd-apps/values-openeverest.yaml
@@ -21,6 +21,32 @@ spec:
       targetRevision: HEAD
       ref: values
   ignoreDifferences:
+    - kind: Secret
+      name: everest-accounts
+      namespace: everest-system
+      jsonPointers:
+        - /data
+        - /metadata/annotations/insecure-password~1admin
+    - kind: Secret
+      name: everest-jwt
+      namespace: everest-system
+      jsonPointers:
+        - /data
+    - kind: Secret
+      name: webhook-server-cert
+      namespace: everest-system
+      jsonPointers:
+        - /data
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: everest-operator-mutating-webhook-configuration
+      jqPathExpressions:
+        - .webhooks[]?.clientConfig.caBundle
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: everest-operator-validating-webhook-configuration
+      jqPathExpressions:
+        - .webhooks[]?.clientConfig.caBundle
     - group: operators.coreos.com
       kind: Subscription
       name: percona-postgresql-operator
@@ -31,4 +57,4 @@ spec:
       - CreateNamespace=true
       - ApplyOutOfSyncOnly=true
       - ServerSideApply=true
-      - SkipHooks=true
+      - RespectIgnoreDifferences=true
